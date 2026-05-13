@@ -173,8 +173,8 @@ const withErrorHandling = t.middleware(async ({ ctx, next }) => {
       const { code, httpStatus } = resolveError(res.error);
       const isSafeToExpose = httpStatus >= 400 && httpStatus < 500;
       const errorMessage = isLangfuseCloud
-        ? "We have been notified and are working on it."
-        : "Please check error logs in your self-hosted deployment.";
+        ? "我们已收到通知并正在处理。"
+        : "请查看您自托管部署中的错误日志。";
 
       logErrorByCode(code, res.error);
       res.error = new TRPCError({
@@ -182,7 +182,7 @@ const withErrorHandling = t.middleware(async ({ ctx, next }) => {
         cause: null, // do not expose stack traces
         message: isSafeToExpose
           ? res.error.message
-          : "Internal error. " + errorMessage,
+          : "内部错误。" + errorMessage,
       });
     }
   }
@@ -268,7 +268,7 @@ const enforceUserIsAuthedAndProjectMember = t.middleware(async (opts) => {
   if (!parsedInput.success)
     throw new TRPCError({
       code: "BAD_REQUEST",
-      message: "Invalid input, projectId is required",
+      message: "输入无效：缺少 projectId",
     });
 
   // check that the user is a member of this project
@@ -295,7 +295,7 @@ const enforceUserIsAuthedAndProjectMember = t.middleware(async (opts) => {
         logger.error(`Project with ${projectId} id not found`);
         throw new TRPCError({
           code: "NOT_FOUND",
-          message: "Project not found",
+          message: "未找到项目",
         });
       }
       await sendAdminAccessWebhook({
@@ -321,7 +321,7 @@ const enforceUserIsAuthedAndProjectMember = t.middleware(async (opts) => {
     logger.warn(`User is not a member of this project with id ${projectId}`);
     throw new TRPCError({
       code: "UNAUTHORIZED",
-      message: "User is not a member of this project",
+      message: "您不是该项目的成员",
     });
   }
 
@@ -371,7 +371,7 @@ const enforceIsAuthedAndOrgMember = t.middleware(async (opts) => {
   if (!result.success) {
     throw new TRPCError({
       code: "BAD_REQUEST",
-      message: "Invalid input, orgId is required",
+      message: "输入无效：缺少 orgId",
     });
   }
 
@@ -384,7 +384,7 @@ const enforceIsAuthedAndOrgMember = t.middleware(async (opts) => {
     logger.error(`User ${ctx.session.user.id} is not a member of org ${orgId}`);
     throw new TRPCError({
       code: "UNAUTHORIZED",
-      message: "User is not a member of this organization",
+      message: "您不是该组织的成员",
     });
   }
 
@@ -436,7 +436,7 @@ const enforceTraceAccess = t.middleware(async (opts) => {
     logger.error("Invalid input when parsing request body", result.error);
     throw new TRPCError({
       code: "BAD_REQUEST",
-      message: `Invalid input, ${result.error.message}`,
+      message: `输入无效：${result.error.message}`,
     });
   }
 
@@ -462,7 +462,7 @@ const enforceTraceAccess = t.middleware(async (opts) => {
     logger.error(`Trace with id ${traceId} not found for project ${projectId}`);
     throw new TRPCError({
       code: "NOT_FOUND",
-      message: "Trace not found",
+      message: "未找到 Trace",
     });
   }
 
@@ -502,7 +502,7 @@ const enforceTraceAccess = t.middleware(async (opts) => {
     throw new TRPCError({
       code: "UNAUTHORIZED",
       message:
-        "User is not a member of this project and this trace is not public",
+        "您不是该项目的成员，且此 Trace 未公开",
     });
   }
 
@@ -547,7 +547,7 @@ const enforceSessionAccess = t.middleware(async (opts) => {
   if (!result.success)
     throw new TRPCError({
       code: "BAD_REQUEST",
-      message: "Invalid input, sessionId is required",
+      message: "输入无效：缺少 sessionId",
     });
 
   const { sessionId, projectId } = result.data;
@@ -569,7 +569,7 @@ const enforceSessionAccess = t.middleware(async (opts) => {
     );
     throw new TRPCError({
       code: "NOT_FOUND",
-      message: "Session not found",
+      message: "未找到 Session",
     });
   }
 
@@ -588,7 +588,7 @@ const enforceSessionAccess = t.middleware(async (opts) => {
     throw new TRPCError({
       code: "UNAUTHORIZED",
       message:
-        "User is not a member of this project and this session is not public",
+        "您不是该项目的成员，且此 Session 未公开",
     });
   }
 
@@ -629,7 +629,7 @@ const enforceAdminAuth = t.middleware(async (opts) => {
   if (!result.success) {
     throw new TRPCError({
       code: "BAD_REQUEST",
-      message: "Invalid input, adminApiKey is required",
+      message: "输入无效：缺少 adminApiKey",
     });
   }
 

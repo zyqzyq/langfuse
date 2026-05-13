@@ -100,7 +100,7 @@ export default function SignIn({
 
     if (!emailResult.success) {
       form.setError("email", {
-        message: "Invalid email address",
+        message: "邮箱格式无效",
       });
       setContinueLoading(false);
       return;
@@ -148,7 +148,7 @@ export default function SignIn({
       }, 100);
     } catch (error) {
       console.error(error);
-      setFormError("Unable to check SSO configuration. Please try again.");
+      setFormError("无法检查 SSO 配置，请稍后重试。");
     } finally {
       setContinueLoading(false);
     }
@@ -182,17 +182,17 @@ export default function SignIn({
             : `${env.NEXT_PUBLIC_BASE_PATH ?? ""}/`),
       });
     } catch {
-      setFormError("An error occurred. Please try again.");
+      setFormError("发生错误，请重试。");
     }
   }
 
   return (
     <>
       <Head>
-        <title>Sign up | Langfuse</title>
+        <title>注册 | Langfuse</title>
         <meta
           name="description"
-          content="Create an account, no credit card required."
+          content="创建账户，无需信用卡。"
           key="desc"
         />
       </Head>
@@ -200,12 +200,12 @@ export default function SignIn({
         <div className="sm:mx-auto sm:w-full sm:max-w-md">
           <LangfuseIcon className="mx-auto" />
           <h2 className="text-primary mt-4 text-center text-2xl leading-9 font-bold tracking-tight">
-            Create new account
+            创建新账户
           </h2>
         </div>
         {isLangfuseCloud ? (
           <div className="text-center sm:mx-auto sm:w-full sm:max-w-[480px]">
-            No credit card required.
+            无需信用卡。
           </div>
         ) : null}
 
@@ -230,7 +230,7 @@ export default function SignIn({
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Name</FormLabel>
+                      <FormLabel>姓名</FormLabel>
                       <FormControl>
                         <Input placeholder="Jane Doe" {...field} />
                       </FormControl>
@@ -244,7 +244,7 @@ export default function SignIn({
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel>邮箱</FormLabel>
                     <FormControl>
                       <Input
                         placeholder="jsdoe@example.com"
@@ -263,7 +263,7 @@ export default function SignIn({
                   name="password"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Password</FormLabel>
+                      <FormLabel>密码</FormLabel>
                       <FormControl>
                         <PasswordInput {...field} />
                       </FormControl>
@@ -287,7 +287,7 @@ export default function SignIn({
                 }
                 data-testid="submit-email-password-sign-up-form"
               >
-                {showPasswordStep ? "Sign up" : "Continue"}
+                {showPasswordStep ? "注册" : "继续"}
               </Button>
               {formError ? (
                 <div className="text-destructive text-center text-sm font-medium">
@@ -303,16 +303,16 @@ export default function SignIn({
             onProviderSelect={setLastUsedAuthMethod}
           />
           <p className="text-muted-foreground mt-10 text-center text-sm">
-            Already have an account?{" "}
+            已有账户？{" "}
             <Link
               href={`/auth/sign-in${router.asPath.includes("?") ? router.asPath.substring(router.asPath.indexOf("?")) : ""}`}
               className="text-primary-accent hover:text-hover-primary-accent leading-6 font-semibold"
             >
-              Sign in
+              登录
             </Link>
           </p>
         </div>
-        <CloudPrivacyNotice action="creating an account" />
+        <CloudPrivacyNotice />
       </div>
     </>
   );

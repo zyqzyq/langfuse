@@ -107,7 +107,7 @@ test.describe("Create project", () => {
 
     await page.waitForTimeout(10000);
     const headings = await page.locator("h2").allTextContents();
-    expect(headings).toContain("Home");
+    expect(headings).toContain("首页");
 
     // Check for console errors
     // expect(errors).toHaveLength(0);

@@ -57,7 +57,7 @@ const OrganizationProjectTiles = ({
             {!project.deletedAt ? (
               <CardFooter className="gap-2">
                 <Button asChild variant="secondary">
-                  <Link href={`/project/${project.id}`}>Go to project</Link>
+                  <Link href={`/project/${project.id}`}>进入项目</Link>
                 </Button>
                 <Button asChild variant="ghost">
                   <Link href={`/project/${project.id}/settings`}>
@@ -67,7 +67,7 @@ const OrganizationProjectTiles = ({
               </CardFooter>
             ) : (
               <CardContent>
-                <CardDescription>Project is being deleted</CardDescription>
+                <CardDescription>项目正在删除中</CardDescription>
               </CardContent>
             )}
           </Card>
@@ -82,11 +82,10 @@ const DemoOrganizationTile = () => {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Try Langfuse Demo</CardTitle>
+        <CardTitle>试用 Langfuse 演示</CardTitle>
       </CardHeader>
       <CardContent>
-        We have built a Q&A chatbot that answers questions based on the Langfuse
-        Docs. Interact with it to see traces in Langfuse.
+        我们搭建了一个基于 Langfuse 文档回答问题的问答机器人。与其互动即可在 Langfuse 中看到 Traces。
       </CardContent>
       <CardFooter>
         <Button asChild variant="secondary">
@@ -98,7 +97,7 @@ const DemoOrganizationTile = () => {
               })
             }
           >
-            View Demo Project
+            查看演示项目
           </Link>
         </Button>
       </CardFooter>
@@ -140,13 +139,13 @@ const OrganizationActionButtons = ({
         <Button asChild variant={primaryButtonVariant}>
           <Link href={createProjectRoute(orgId)}>
             <PlusIcon className="mr-2 h-4 w-4" aria-hidden="true" />
-            New project
+            新建项目
           </Link>
         </Button>
       ) : (
         <Button disabled variant={primaryButtonVariant}>
           <LockIcon className="mr-2 h-4 w-4" aria-hidden="true" />
-          New project
+          新建项目
         </Button>
       )}
     </>
@@ -175,7 +174,7 @@ const SingleOrganizationPage = ({
     return (
       <ContainerPage
         headerProps={{
-          title: "Demo Organization",
+          title: "演示组织",
         }}
       >
         <DemoOrganizationTile />
@@ -186,7 +185,7 @@ const SingleOrganizationPage = ({
   return (
     <ContainerPage
       headerProps={{
-        title: org?.name ?? "Organization",
+        title: org?.name ?? "组织",
         actionButtonsRight: <OrganizationActionButtons orgId={orgId} />,
       }}
     >
@@ -226,7 +225,7 @@ const SingleOrganizationProjectOverviewTile = ({
       <Header
         title={org.name}
         className="truncate"
-        status={orgId === env.NEXT_PUBLIC_DEMO_ORG_ID ? "Demo Org" : undefined}
+        status={orgId === env.NEXT_PUBLIC_DEMO_ORG_ID ? "演示组织" : undefined}
         label={
           isCloudPlan(org.plan)
             ? {
@@ -256,7 +255,7 @@ export const OrganizationProjectOverview = () => {
   const [{ search }, setQueryParams] = useQueryParams({ search: StringParam });
 
   if (organizations === undefined) {
-    return "loading...";
+    return "加载中…";
   }
 
   const showOnboarding =
@@ -278,15 +277,15 @@ export const OrganizationProjectOverview = () => {
   return (
     <ContainerPage
       headerProps={{
-        title: "Organizations",
+        title: "组织",
         help: {
           description:
-            "Organizations help you manage access to projects. Each organization can have multiple projects and team members with different roles.",
+            "组织用于管理对项目的访问权限。每个组织可包含多个项目，以及具有不同角色的团队成员。",
           href: "https://langfuse.com/docs/rbac",
         },
         breadcrumb: [
           {
-            name: "Organizations",
+            name: "组织",
             href: "/",
           },
         ],
@@ -294,14 +293,14 @@ export const OrganizationProjectOverview = () => {
           <>
             <Input
               className="mr-1 w-36 lg:w-56"
-              placeholder="Search projects"
+              placeholder="搜索项目"
               onChange={(e) => setQueryParams({ search: e.target.value })}
             />
             {canCreateOrg && (
               <Button data-testid="create-organization-btn" asChild>
                 <Link href={createOrganizationRoute}>
                   <PlusIcon className="mr-1.5 h-4 w-4" aria-hidden="true" />
-                  New Organization
+                  新建组织
                 </Link>
               </Button>
             )}
@@ -341,14 +340,14 @@ const Onboarding = () => {
     <Card className="mt-5">
       <CardHeader>
         <CardTitle data-testid="create-new-project-title">
-          Get Started
+          开始使用
         </CardTitle>
       </CardHeader>
       <CardContent>
         <CardDescription>
           {canCreateOrgs
-            ? "Create an organization to get started. Alternatively, ask your organization admin to invite you."
-            : "You need to get invited to an organization to get started with Langfuse."}
+            ? "创建组织以开始使用；您也可以请组织管理员邀请您加入。"
+            : "您需要被邀请加入组织后才能开始使用 Langfuse。"}
         </CardDescription>
       </CardContent>
       <CardFooter className="flex gap-4">
@@ -356,20 +355,20 @@ const Onboarding = () => {
           <Button data-testid="create-project-btn" asChild>
             <Link href={createOrganizationRoute}>
               <PlusIcon className="mr-2 h-4 w-4" aria-hidden="true" />
-              New Organization
+              新建组织
             </Link>
           </Button>
         )}
         <Button variant="secondary" asChild>
           <Link href="https://langfuse.com/docs" target="_blank">
             <BookOpen className="mr-2 h-4 w-4" aria-hidden="true" />
-            Docs
+            文档
           </Link>
         </Button>
         <Button variant="secondary" asChild>
           <Link href="https://langfuse.com/docs/ask-ai" target="_blank">
             <MessageSquareText className="mr-2 h-4 w-4" aria-hidden="true" />
-            Ask AI
+            向 AI 提问
           </Link>
         </Button>
       </CardFooter>

@@ -56,9 +56,9 @@ test("Signup input validation", async ({ page }) => {
   await page.fill('input[type="password"]', "shortPw");
   await page.click('button[data-testid="submit-email-password-sign-up-form"]');
   await page.waitForTimeout(2000);
-  await expect(page.getByText("Invalid email")).toBeVisible();
+  await expect(page.getByText("邮箱格式无效")).toBeVisible();
   await expect(
-    page.getByText("Password must be at least 8 characters long."),
+    page.getByText("密码至少需要 8 个字符。"),
   ).toBeVisible();
   await page.click('button[data-testid="submit-email-password-sign-up-form"]');
   await page.waitForTimeout(2000);
@@ -100,7 +100,7 @@ test("Unauthenticated user should be redirected to target URL after login", asyn
 
   await page.getByRole("button", { name: /Demo User/ }).click();
 
-  await page.getByRole("menuitem", { name: "Sign Out" }).click();
+  await page.getByRole("menuitem", { name: "退出登录" }).click();
 
   await expect(page).toHaveURL(/\/auth\/sign-in(\?.*)?$/);
 

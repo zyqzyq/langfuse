@@ -134,25 +134,25 @@ export function AuthenticatedLayout({
       avatar: user.image ?? "",
     },
     items: [
-      { name: "Account Settings", href: "/account/settings" },
-      { name: "Theme", onClick: () => {}, content: <ThemeToggle /> },
+      { name: "账户设置", href: "/account/settings" },
+      { name: "主题", onClick: () => {}, content: <ThemeToggle /> },
       ...(isLangfuseCloud
         ? [
             {
-              name: "Regions",
+              name: "区域",
               subItems: regionMenuItems,
               content: (
                 <>
-                  Regions
+                  区域
                   <div className="ml-2 inline-flex rounded bg-black/5 p-1 text-xs dark:bg-white/10">
-                    Current: {currentRegion}
+                    当前：{currentRegion}
                   </div>
                 </>
               ),
             },
           ]
         : []),
-      { name: "Sign out", onClick: onSignOut },
+      { name: "退出登录", onClick: onSignOut },
     ],
   };
 

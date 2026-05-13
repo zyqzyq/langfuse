@@ -46,9 +46,9 @@ import { useLangfuseCloudRegion } from "@/src/features/organizations/hooks";
 import { getSafeRedirectPath } from "@/src/utils/redirect";
 
 const credentialAuthForm = z.object({
-  email: z.email(),
+  email: z.email({ message: "邮箱格式无效" }),
   password: z.string().min(8, {
-    message: "Password must be at least 8 characters long",
+    message: "密码至少需要 8 个字符",
   }),
 });
 
@@ -236,7 +236,9 @@ export function SSOButtons({
             <div className="border-border my-6 border-t"></div>
           ) : (
             <div className="text-muted-foreground my-6 text-center text-xs">
-              or {action} with
+              {action === "sign up"
+                ? "或使用以下方式注册"
+                : `或使用以下方式${action}`}
             </div>
           )
         ) : null}
@@ -428,7 +430,7 @@ export function SSOButtons({
                 label="WorkOS (organization)"
                 onClick={() => {
                   const organization = window.prompt(
-                    "Please enter your organization ID",
+                    "请输入您的组织 ID",
                   );
                   if (organization) {
                     capture("sign_in:button_click", { provider: "workos" });
@@ -448,7 +450,7 @@ export function SSOButtons({
                 label="WorkOS (connection)"
                 onClick={() => {
                   const connection = window.prompt(
-                    "Please enter your connection ID",
+                    "请输入您的 connection ID",
                   );
                   if (connection) {
                     capture("sign_in:button_click", { provider: "workos" });
@@ -524,7 +526,7 @@ const signInErrors = [
   {
     code: "OAuthAccountNotLinked",
     description:
-      "Please sign in with the same provider (e.g. Google, GitHub, Azure AD, etc.) that you used to create this account.",
+      "请使用创建本账户时相同的身份提供方（例如 Google、GitHub、Azure AD 等）登录。",
   },
 ];
 
@@ -622,7 +624,7 @@ export default function SignIn({
         redirect: false,
       });
       if (result === undefined) {
-        setCredentialsFormError("An unexpected error occurred.");
+        setCredentialsFormError("发生意外错误。");
         captureException(new Error("Sign in result is undefined"));
       } else if (!result.ok) {
         if (!result.error) {
@@ -633,13 +635,13 @@ export default function SignIn({
           );
         }
         setCredentialsFormError(
-          result?.error ?? "An unexpected error occurred.",
+          result?.error ?? "发生意外错误。",
         );
       }
     } catch (error) {
       captureException(error);
       console.error(error);
-      setCredentialsFormError("An unexpected error occurred.");
+      setCredentialsFormError("发生意外错误。");
     }
   }
 
@@ -661,7 +663,7 @@ export default function SignIn({
     const email = emailSchema.safeParse(credentialsForm.getValues("email"));
     if (!email.success) {
       credentialsForm.setError("email", {
-        message: "Invalid email address",
+        message: "邮箱格式无效",
       });
       setContinueLoading(false);
       return;
@@ -709,7 +711,7 @@ export default function SignIn({
     } catch (error) {
       console.error(error);
       setCredentialsFormError(
-        "Unable to check SSO configuration. Please try again.",
+        "无法检查 SSO 配置，请稍后重试。",
       );
     } finally {
       setContinueLoading(false);
@@ -719,25 +721,24 @@ export default function SignIn({
   return (
     <>
       <Head>
-        <title>Sign in | Langfuse</title>
+        <title>登录 | Langfuse</title>
       </Head>
       <div className="flex flex-1 flex-col py-6 sm:min-h-full sm:justify-center sm:px-6 sm:py-12 lg:px-8">
         <div className="sm:mx-auto sm:w-full sm:max-w-md">
           <LangfuseIcon className="mx-auto" />
           <h2 className="text-primary mt-4 text-center text-2xl leading-9 font-bold tracking-tight">
-            Sign in to your account
+            登录您的账户
           </h2>
         </div>
 
         {isLangfuseCloud && (
           <div className="bg-card mt-4 -mb-4 rounded-lg p-3 text-center text-sm sm:mx-auto sm:w-full sm:max-w-[480px] sm:rounded-lg sm:px-6">
-            If you are experiencing issues signing in, please force refresh this
-            page (CMD + SHIFT + R) or clear your browser cache.{" "}
+            若登录遇到问题，请强制刷新本页（Mac：⌘+Shift+R；Windows：Ctrl+Shift+R）或清除浏览器缓存。{" "}
             <a
               href="mailto:support@langfuse.com"
               className="text-primary-accent hover:text-hover-primary-accent cursor-pointer text-xs font-medium whitespace-nowrap"
             >
-              (contact us)
+              （联系我们）
             </a>
           </div>
         )}
@@ -767,7 +768,7 @@ export default function SignIn({
                       name="email"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Email</FormLabel>
+                          <FormLabel>邮箱</FormLabel>
                           <FormControl>
                             <Input
                               placeholder="jsdoe@example.com"
@@ -789,14 +790,14 @@ export default function SignIn({
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>
-                              Password{" "}
+                              密码{" "}
                               <Link
                                 href="/auth/reset-password"
                                 className="text-primary-accent hover:text-hover-primary-accent ml-1 text-xs"
                                 tabIndex={-1}
-                                title="What is this?"
+                                title="这是什么？"
                               >
-                                (forgot password?)
+                                （忘记密码？）
                               </Link>
                             </FormLabel>
                             <FormControl>
@@ -824,7 +825,7 @@ export default function SignIn({
                       }
                       data-testid="submit-email-password-sign-in-form"
                     >
-                      {showPasswordStep ? "Sign in" : "Continue"}
+                      {showPasswordStep ? "登录" : "继续"}
                     </Button>
                   </form>
                 </Form>
@@ -837,7 +838,7 @@ export default function SignIn({
                       : "hidden",
                   )}
                 >
-                  Last used
+                  上次使用
                 </div>
               </div>
             )}
@@ -845,9 +846,9 @@ export default function SignIn({
               <div className="text-destructive text-center text-sm font-medium">
                 {credentialsFormError}
                 <br />
-                Contact support if this error is unexpected.{" "}
+                若此错误异常，请联系支持。{" "}
                 {isLangfuseCloud &&
-                  "Make sure you are using the correct cloud data region."}
+                  "请确认您正在使用正确的云数据区域。"}
               </div>
             ) : null}
             <SSOButtons
@@ -861,17 +862,17 @@ export default function SignIn({
           env.NEXT_PUBLIC_SIGN_UP_DISABLED !== "true" &&
           authProviders.credentials ? (
             <p className="text-muted-foreground mt-10 text-center text-sm">
-              No account yet?{" "}
+              还没有账户？{" "}
               <Link
                 href={`/auth/sign-up${router.asPath.includes("?") ? router.asPath.substring(router.asPath.indexOf("?")) : ""}`}
                 className="text-primary-accent hover:text-hover-primary-accent leading-6 font-semibold"
               >
-                Sign up
+                注册
               </Link>
             </p>
           ) : null}
         </div>
-        <CloudPrivacyNotice action="signing in" />
+        <CloudPrivacyNotice />
       </div>
     </>
   );

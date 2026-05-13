@@ -97,33 +97,33 @@ export default function Dashboard() {
 
   const filterColumns: ColumnDefinition[] = [
     {
-      name: "Trace Name",
+      name: "Trace 名称",
       id: "traceName",
       type: "stringOptions",
       options: nameOptions,
       internal: "internalValue",
     },
     {
-      name: "Tags",
+      name: "标签",
       id: "tags",
       type: "arrayOptions",
       options: tagsOptions,
       internal: "internalValue",
     },
     {
-      name: "User",
+      name: "用户",
       id: "user",
       type: "string",
       internal: "internalValue",
     },
     {
-      name: "Release",
+      name: "发布",
       id: "release",
       type: "string",
       internal: "internalValue",
     },
     {
-      name: "Version",
+      name: "版本",
       id: "version",
       type: "string",
       internal: "internalValue",
@@ -204,7 +204,7 @@ export default function Dashboard() {
         withPadding
         scrollable
         headerProps={{
-          title: "Home",
+          title: "首页",
           actionButtonsLeft: (
             <>
               <TimeRangePicker
@@ -224,8 +224,8 @@ export default function Dashboard() {
                 }
               />
               <MultiSelect
-                title="Environment"
-                label="Env"
+                title="环境"
+                label="环境"
                 values={selectedEnvironments}
                 onValueChange={useDebounce(setSelectedEnvironments)}
                 options={environmentOptions.map((env) => ({
@@ -244,8 +244,8 @@ export default function Dashboard() {
             <>
               {uiCustomization?.feedbackHref === undefined && (
                 <FeedbackButtonWrapper
-                  title="Request Chart"
-                  description="Your feedback matters! Let the Langfuse team know what additional data or metrics you'd like to see in your dashboard."
+                  title="申请图表"
+                  description="欢迎告诉我们您希望在 Dashboard 中看到哪些数据或指标。"
                   className="hidden lg:flex"
                 >
                   <Button
@@ -259,7 +259,7 @@ export default function Dashboard() {
                       className="text-primary group-hover:text-primary-accent hidden h-6 w-6 shrink-0 lg:block"
                       aria-hidden="true"
                     />
-                    Request Chart
+                    申请图表
                   </Button>
                 </FeedbackButtonWrapper>
               )}
