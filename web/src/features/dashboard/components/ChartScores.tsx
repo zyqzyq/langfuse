@@ -92,7 +92,7 @@ export function ChartScores(props: {
     <DashboardCard
       className={props.className}
       title="Scores"
-      description="Moving average per score"
+      description="各 Score 的移动平均"
       isLoading={props.isLoading || scores.isPending}
     >
       {!isEmptyTimeSeries({ data: extractedScores }) ? (
@@ -112,7 +112,7 @@ export function ChartScores(props: {
       ) : (
         <NoDataOrLoading
           isLoading={props.isLoading || scores.isPending}
-          description="Scores evaluate LLM quality and can be created manually or using the SDK."
+          description="Score 用于评估 LLM 质量，可手动创建或通过 SDK 写入。"
           href="https://langfuse.com/docs/evaluation/overview"
           className="h-full"
         />

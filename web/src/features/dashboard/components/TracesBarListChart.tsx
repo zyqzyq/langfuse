@@ -101,7 +101,7 @@ export const TracesBarListChart = ({
       return {
         name: item[traceNameField]
           ? (item[traceNameField] as string)
-          : "Unknown",
+          : "未知",
         value: Number(item[countField]),
       };
     }) ?? [];
@@ -130,7 +130,7 @@ export const TracesBarListChart = ({
               ? Number(totalTraces.data[0][countField])
               : 0,
           )}
-          description={"Total traces tracked"}
+          description={"已记录的 Trace 总数"}
         />
         {adjustedData.length > 0 ? (
           <div
@@ -159,7 +159,7 @@ export const TracesBarListChart = ({
         ) : (
           <NoDataOrLoading
             isLoading={isLoading || traces.isPending || totalTraces.isPending}
-            description="Traces contain details about LLM applications and can be created using the SDK."
+            description="Trace 包含 LLM 应用的详细信息，可通过 SDK 创建。"
             href="https://langfuse.com/docs/get-started"
           />
         )}
@@ -170,8 +170,8 @@ export const TracesBarListChart = ({
           maxLength={maxNumberOfEntries.collapsed}
           expandText={
             transformedTraces.length > maxNumberOfEntries.expanded
-              ? `Show top ${maxNumberOfEntries.expanded}`
-              : "Show all"
+              ? `显示前 ${maxNumberOfEntries.expanded} 条`
+              : "显示全部"
           }
         />
       </>

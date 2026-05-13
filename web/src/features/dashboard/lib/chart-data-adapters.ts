@@ -22,36 +22,36 @@ function convertDate(
 
   switch (dateTrunc) {
     case "minute":
-      return parsedDate.toLocaleTimeString("en-US", {
+      return parsedDate.toLocaleTimeString("zh-CN", {
         hour: "numeric",
         minute: "2-digit",
       });
     case "hour":
       if (minutes && minutes <= 24 * 60) {
-        return parsedDate.toLocaleString("en-US", {
+        return parsedDate.toLocaleString("zh-CN", {
           month: "numeric",
           day: "numeric",
           hour: "numeric",
         });
       }
-      return parsedDate.toLocaleString("en-US", {
+      return parsedDate.toLocaleString("zh-CN", {
         month: "numeric",
         day: "numeric",
         hour: "numeric",
       });
     case "day":
     case "week":
-      return parsedDate.toLocaleDateString("en-US", {
+      return parsedDate.toLocaleDateString("zh-CN", {
         month: "short",
         day: "numeric",
       });
     case "month":
-      return parsedDate.toLocaleDateString("en-US", {
+      return parsedDate.toLocaleDateString("zh-CN", {
         month: "short",
         year: "numeric",
       });
     default:
-      return parsedDate.toLocaleDateString("en-US", {
+      return parsedDate.toLocaleDateString("zh-CN", {
         month: "numeric",
         day: "numeric",
       });

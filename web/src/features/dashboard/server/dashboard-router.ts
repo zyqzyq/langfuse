@@ -259,7 +259,7 @@ async function getObservationsByTypeV2(params: {
   if (!from?.value || !to?.value) {
     throw new TRPCError({
       code: "BAD_REQUEST",
-      message: "Time filter required",
+      message: "需要时间范围筛选",
     });
   }
 
@@ -372,7 +372,7 @@ export const dashboardRouter = createTRPCRouter({
         default:
           throw new TRPCError({
             code: "NOT_FOUND",
-            message: "Query not found",
+            message: "未找到查询",
           });
       }
     }),
@@ -490,7 +490,7 @@ export const dashboardRouter = createTRPCRouter({
       if (!dashboard) {
         throw new TRPCError({
           code: "NOT_FOUND",
-          message: "Dashboard not found",
+          message: "未找到 Dashboard",
         });
       }
 
@@ -573,7 +573,7 @@ export const dashboardRouter = createTRPCRouter({
       if (!sourceDashboard) {
         throw new TRPCError({
           code: "NOT_FOUND",
-          message: "Source dashboard not found",
+          message: "未找到源 Dashboard",
         });
       }
 

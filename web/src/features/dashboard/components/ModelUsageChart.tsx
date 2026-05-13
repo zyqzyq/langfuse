@@ -300,41 +300,41 @@ export const ModelUsageChart = ({
 
   const data = [
     {
-      tabTitle: "Cost by model",
+      tabTitle: "按模型统计费用",
       data: costByModel,
       totalMetric: totalCostDashboardFormatted(totalCost),
-      metricDescription: `Cost`,
+      metricDescription: `费用`,
       formatter: totalCostDashboardFormatted,
     },
     {
-      tabTitle: "Cost by type",
+      tabTitle: "按类型统计费用",
       data: costByType,
       totalMetric: totalCostDashboardFormatted(totalCost),
-      metricDescription: `Cost`,
+      metricDescription: `费用`,
       formatter: totalCostDashboardFormatted,
     },
     {
-      tabTitle: "Usage by model",
+      tabTitle: "按模型统计用量",
       data: unitsByModel,
       totalMetric: totalTokens
         ? compactNumberFormatter(totalTokens)
         : compactNumberFormatter(0),
-      metricDescription: `Units`,
+      metricDescription: `用量`,
     },
     {
-      tabTitle: "Usage by type",
+      tabTitle: "按类型统计用量",
       data: unitsByType,
       totalMetric: totalTokens
         ? compactNumberFormatter(totalTokens)
         : compactNumberFormatter(0),
-      metricDescription: `Units`,
+      metricDescription: `用量`,
     },
   ];
 
   return (
     <DashboardCard
       className={className}
-      title="Model Usage"
+      title="模型用量"
       isLoading={
         isLoading || (queryResult.isPending && selectedModels.length > 0)
       }

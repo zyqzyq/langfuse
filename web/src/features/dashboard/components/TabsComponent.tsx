@@ -16,7 +16,7 @@ export const TabComponent = ({ tabs }: TabComponentProps) => {
     <div>
       <div className="sm:hidden">
         <label htmlFor="tabs" className="sr-only">
-          Select a tab
+          选择标签页
         </label>
         <select
           id="tabs"

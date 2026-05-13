@@ -10,16 +10,16 @@ import { type RouterOutputs } from "@/src/utils/api";
 export const RESOURCE_METRICS = [
   {
     key: "latency",
-    value: "Latency",
+    value: "延迟",
     objectKey: "avgLatency",
-    label: "Latency (s)",
+    label: "延迟（秒）",
     maxFractionDigits: 2,
   },
   {
     key: "cost",
-    value: "Cost",
+    value: "费用",
     objectKey: "avgTotalCost",
-    label: "Average Total Cost ($)",
+    label: "平均总费用（$）",
     maxFractionDigits: 5,
   },
 ];
@@ -98,7 +98,7 @@ export function padChartData(chartData: HistogramBin[]) {
 
 // categorical score analytics helpers
 function convertDateToStringTimestamp(date: Date): string {
-  return date.toLocaleDateString("en-US", {
+  return date.toLocaleDateString("zh-CN", {
     year: "2-digit",
     month: "numeric",
     day: "numeric",
@@ -266,7 +266,7 @@ export function transformCategoricalScoresToChartData(
   if (!agg) {
     const { categoryCounts, labels } = aggregateCategoricalScoreData(data);
     return {
-      chartData: [{ ...categoryCounts, binLabel: "Aggregation" }] as ChartBin[],
+      chartData: [{ ...categoryCounts, binLabel: "汇总" }] as ChartBin[],
       chartLabels: uniqueAndSort(labels),
     };
   } else {

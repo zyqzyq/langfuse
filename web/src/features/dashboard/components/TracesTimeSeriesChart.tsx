@@ -156,10 +156,10 @@ export const TracesAndObservationsTimeSeriesChart = ({
   const data = isV2
     ? [
         {
-          tabTitle: "Observations by Level",
+          tabTitle: "按级别分布的 Observations",
           data: transformedObservations,
           totalMetric: totalObservations,
-          metricDescription: `Observations tracked`,
+          metricDescription: `已记录的 Observations`,
         },
       ]
     : [
@@ -167,20 +167,20 @@ export const TracesAndObservationsTimeSeriesChart = ({
           tabTitle: "Traces",
           data: transformedTraces,
           totalMetric: total,
-          metricDescription: `Traces tracked`,
+          metricDescription: `已记录的 Traces`,
         },
         {
-          tabTitle: "Observations by Level",
+          tabTitle: "按级别分布的 Observations",
           data: transformedObservations,
           totalMetric: totalObservations,
-          metricDescription: `Observations tracked`,
+          metricDescription: `已记录的 Observations`,
         },
       ];
 
   return (
     <DashboardCard
       className={className}
-      title={isV2 ? "Observations by time" : "Traces by time"}
+      title={isV2 ? "Observations 随时间变化" : "Traces 随时间变化"}
       isLoading={
         isLoading || observations.isPending || (!isV2 && traces.isPending)
       }
@@ -220,7 +220,7 @@ export const TracesAndObservationsTimeSeriesChart = ({
                       observations.isPending ||
                       (!isV2 && traces.isPending)
                     }
-                    description="Traces contain details about LLM applications and can be created using the SDK."
+                    description="Trace 包含 LLM 应用的详细信息，可通过 SDK 创建。"
                     href="https://langfuse.com/docs/observability/overview"
                   />
                 )}

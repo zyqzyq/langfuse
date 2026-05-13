@@ -106,12 +106,12 @@ export const ModelCostTable = ({
   return (
     <DashboardCard
       className={className}
-      title="Model costs"
+      title="模型费用"
       isLoading={isLoading || metrics.isLoading}
     >
       <DashboardTable
         headers={[
-          "Model",
+          "模型",
           <RightAlignedCell key="tokens">Tokens</RightAlignedCell>,
           <RightAlignedCell key="cost">USD</RightAlignedCell>,
         ]}
@@ -121,10 +121,10 @@ export const ModelCostTable = ({
       >
         <TotalMetric
           metric={totalCostDashboardFormatted(totalTokenCost)}
-          description="Total cost"
+          description="总费用"
         >
           <DocPopup
-            description="Calculated multiplying the number of tokens with cost per token for each model."
+            description="按各模型的 token 用量与单价相乘估算。详情见文档。"
             href="https://langfuse.com/docs/model-usage-and-cost"
           />
         </TotalMetric>

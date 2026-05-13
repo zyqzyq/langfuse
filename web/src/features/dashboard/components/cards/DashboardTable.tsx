@@ -84,8 +84,8 @@ export const DashboardTable = ({
               maxLength={collapse.collapsed}
               expandText={
                 rows.length > collapse.expanded
-                  ? `Show top ${collapse.expanded}`
-                  : "Show all"
+                  ? `显示前 ${collapse.expanded} 条`
+                  : "显示全部"
               }
             />
           ) : null}
