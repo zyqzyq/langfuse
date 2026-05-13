@@ -22,6 +22,12 @@ RUN rm -rf /usr/local/lib/node_modules/corepack && \
 FROM --platform=${BUILDPLATFORM} golang:1.24 AS migrate-builder
 ARG TARGETOS
 ARG TARGETARCH
+# Override when `go install` cannot reach proxy.golang.org (e.g. corporate firewall, CN network):
+#   docker build --build-arg GOPROXY=https://goproxy.cn,direct --build-arg GOSUMDB=sum.golang.google.cn ...
+ARG GOPROXY=https://proxy.golang.org,direct
+ARG GOSUMDB=sum.golang.org
+ENV GOPROXY=${GOPROXY}
+ENV GOSUMDB=${GOSUMDB}
 ENV CGO_ENABLED=0 \
     GOBIN=/out \
     GOOS=${TARGETOS} \
